@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Review</title>
+    <style>
+        body {
+            background:rgba(229, 9, 20);
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            margin: 0; 
+            padding: 5px 42px;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+               
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(#141414);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        h1 {
+            font-size: 48px;
+            margin-bottom: 30px;
+            background:rgba(229, 9, 20) ;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        h1::before {
+            content: "🎥";
+            margin-right: 15px;
+        }
+        
+        h1::after {
+            content: "🌟";
+            margin-left: 15px;
+        }
+        
+        .form-container {
+            background: rgba(248, 249, 250, 0.8);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        
+        textarea {
+            resize: none;
+            width: 100%;
+            max-width: 450px;
+            height: 140px;
+            font-size: 16px;
+            padding: 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            font-family: 'Arial', sans-serif;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        textarea::placeholder {
+            color: #6c757d;
+            font-style: italic;
+        }
+        
+        input[type="submit"] {
+            margin-top: 20px;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            background: rgba(229, 9, 20);
+            border: none;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        input[type="submit"]:hover {
+            background: linear-gradient(45deg, #764ba2, #667eea);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        input[type="submit"]:active {
+            transform: translateY(-1px);
+        }
+        
+        h2 {
+            margin-top: 30px;
+            color: #2d5a27;
+            font-size: 24px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 25px;
+            border-radius: 10px;
+            border-left: 5px solid #4ecdc4;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .rating-stars {
+            font-size: 30px;
+            margin: 20px 0;
+            opacity: 0.7;
+        }
+        
+        .movie-genres {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .genre-btn {
+            background: rgba(229, 9, 20);
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            color: linear-gradient(#141414);
+            font-weight: 500;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .genre-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .genre-btn.active {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-color: #4ecdc4;
+            transform: scale(1.05);
+        }
+        
+        .star-rating {
+            margin: 25px 0;
+        }
+        
+        .star-rating h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+        }
+        
+        .star {
+            font-size: 35px;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+            position: relative;
+        }
+        
+        .star.filled {
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+        
+        .star.hover-filled {
+            color: #ffed4e;
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+        }
+        
+        .star:hover {
+            transform: scale(1.1);
+            animation: bounce 0.3s ease;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: scale(1.1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+            
+            body::before {
+                font-size: 250px;
+            }
+            
+            body::after {
+                font-size: 40px;
+            }
+            
+            textarea {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>War movie Review</h1>
+        
+        <div class="movie-genres">
+            <button type="button" class="genre-btn" data-genre="action">Action</button>
+            <button type="button" class="genre-btn" data-genre="drama">Drama</button>
+            <button type="button" class="genre-btn" data-genre="comedy">Comedy</button>
+            <button type="button" class="genre-btn" data-genre="thriller">Thriller</button>
+            <button type="button" class="genre-btn" data-genre="romance">Romance</button>
+        </div>
+        
+        <div class="star-rating">
+  		<h3>Rate this movie:</h3>
+  		<div class="stars">
+   			<span class="star" data-rating="1">&#9733;</span>
+    			<span class="star" data-rating="2">&#9733;</span>
+    			<span class="star" data-rating="3">&#9733;</span>
+    			<span class="star" data-rating="4">&#9733;</span>
+    			<span class="star" data-rating="5">&#9733;</span>
+  		</div>
+		<input type="hidden" name="rating" id="rating-value" value="0">
+	</div>
+
+        
+        <div class="form-container">
+            <form method="POST">
+                <input type="hidden" name="genre" id="selectedGenre" value="">
+                <input type="hidden" name="rating" id="selectedRating" value="">
+                <textarea name="re" placeholder="Share your thoughts about the movie... What did you love? What could be better? Rate the plot, acting, and overall experience!" required></textarea><br>
+                <input type="submit" value="Submit Review" />
+            </form>
+        </div>
+        
+        {% if msg %}
+            <h2>{{ msg }}</h2>
+        {% endif %}
+    </div>
+    
+   <script>
+    // Genre selection functionality
+    const genreButtons = document.querySelectorAll('.genre-btn');
+    const selectedGenreInput = document.getElementById('selectedGenre');
+    
+    genreButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            genreButtons.forEach(btn => btn.classList.remove('active'));
+            this.classList.add('active');
+            selectedGenreInput.value = this.getAttribute('data-genre');
+        });
+    });
+
+    // Star rating functionality
+    const stars = document.querySelectorAll('.star');
+    const selectedRatingInput = document.getElementById('selectedRating');
+    let currentRating = 0;
+
+    stars.forEach((star, index) => {
+        // Hover preview
+        star.addEventListener('mouseenter', () => {
+            updateStarDisplay(index + 1, true);
+        });
+
+        // Leave → revert back
+        star.addEventListener('mouseleave', () => {
+            updateStarDisplay(currentRating, false);
+        });
+
+        // Click → set rating
+        star.addEventListener('click', () => {
+            currentRating = index + 1;
+            selectedRatingInput.value = currentRating;
+            updateStarDisplay(currentRating, false);
+        });
+    });
+
+    function updateStarDisplay(rating, isHover) {
+        stars.forEach((star, index) => {
+            star.classList.remove('filled', 'hover-filled');
+            if (index < rating) {
+                if (isHover && index >= currentRating) {
+                    star.classList.add('hover-filled');
+                } else if (index < currentRating || !isHover) {
+                    star.classList.add('filled');
+                }
+            }
+        });
+    }
+
+    // Form validation
+    document.querySelector('form').addEventListener('submit', function(e) {
+        if (!selectedGenreInput.value) {
+            alert('Please select a genre before submitting your review!');
+            e.preventDefault();
+        }
+        if (!selectedRatingInput.value) {
+            alert('Please rate the movie before submitting your review!');
+            e.preventDefault();
+        }
+    });
+</script>
+      
+</body>
+</html>
